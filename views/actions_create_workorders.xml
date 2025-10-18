@@ -1,0 +1,15 @@
+<odoo>
+  <record id="action_create_workorders_wizard" model="ir.actions.act_window">
+    <field name="name">Create Work Orders</field>
+    <field name="res_model">steel.create.workorders.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+  <record id="action_import_xlsx_wizard" model="ir.actions.act_window">
+    <field name="name">Import Estimate XLSX</field>
+    <field name="res_model">steel.import.xlsx.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+</odoo>

@@ -1,0 +1,6 @@
+<odoo>
+  <menuitem id="menu_steel_root" name="Steel Structure" sequence="90"/>
+  <menuitem id="menu_steel_project" name="Projects" parent="menu_steel_root"/>
+  <menuitem id="menu_steel_estimates" name="Estimations" parent="menu_steel_root"/>
+  <menuitem id="menu_steel_ops" name="Operations Actual" parent="menu_steel_root"/>
+</odoo>

@@ -1,0 +1,81 @@
+<odoo>
+  <record id="view_steel_estimate_tree" model="ir.ui.view">
+    <field name="name">steel.estimate.tree</field>
+    <field name="model">steel.estimate</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="project_id"/>
+        <field name="version"/>
+        <field name="state"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_steel_estimate_form" model="ir.ui.view">
+    <field name="name">steel.estimate.form</field>
+    <field name="model">steel.estimate</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="project_id"/>
+            <field name="version"/>
+            <field name="state" readonly="1"/>
+            <button name="action_confirm" type="object" string="Confirm" attrs="{'invisible':[('state','!=','draft')]}"/>
+            <button name="action_open_create_workorders_wizard" type="object" string="Create Work Orders"/>
+          </group>
+          <notebook>
+            <page string="Parts">
+              <field name="part_ids">
+                <tree editable="bottom">
+                  <field name="name"/>
+                  <field name="product_id"/>
+                  <field name="quantity"/>
+                </tree>
+              </field>
+            </page>
+            <page string="Components">
+              <field name="component_ids">
+                <tree editable="bottom">
+                  <field name="part_id"/>
+                  <field name="product_id"/>
+                  <field name="quantity"/>
+                </tree>
+              </field>
+            </page>
+            <page string="Operations">
+              <field name="operation_ids">
+                <tree editable="bottom">
+                  <field name="part_id"/>
+                  <field name="name"/>
+                  <field name="worker_qty"/>
+                  <field name="machine_qty"/>
+                  <field name="time_hours"/>
+                </tree>
+              </field>
+            </page>
+            <page string="Operation -> Workorders">
+              <field name="operation_workorder_ids">
+                <tree>
+                  <field name="estimate_operation_id"/>
+                  <field name="workorder_id"/>
+                  <field name="production_id"/>
+                </tree>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_steel_estimates" model="ir.actions.act_window">
+    <field name="name">Estimations</field>
+    <field name="res_model">steel.estimate</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+  <menuitem id="menu_action_steel_estimates" name="Estimations" parent="menu_steel_estimates" action="action_steel_estimates"/>
+</odoo>

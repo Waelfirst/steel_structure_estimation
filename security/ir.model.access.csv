@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_steel_project,access_steel_project,model_steel_project,,1,1,1,1
+access_steel_estimate,access_steel_estimate,model_steel_estimate,,1,1,1,1
+access_steel_estimate_part,access_steel_estimate_part,model_steel_estimate_part,,1,1,1,1
+access_steel_estimate_component,access_steel_estimate_component,model_steel_estimate_component,,1,1,1,1
+access_steel_estimate_operation,access_steel_estimate_operation,model_steel_estimate_operation,,1,1,1,1
+access_steel_operation_actual,access_steel_operation_actual,model_steel_operation_actual,,1,1,1,1
+access_steel_operation_workorder,access_steel_operation_workorder,model_steel_operation_workorder,,1,1,1,1

@@ -1,0 +1,25 @@
+<odoo>
+  <record id="view_steel_operation_actual_tree" model="ir.ui.view">
+    <field name="name">steel.operation.actual.tree</field>
+    <field name="model">steel.operation.actual</field>
+    <field name="arch" type="xml">
+      <tree editable="top">
+        <field name="part_id"/>
+        <field name="operation_id"/>
+        <field name="workorder_id"/>
+        <field name="actual_hours"/>
+        <field name="actual_workers"/>
+        <field name="actual_machines"/>
+        <field name="note"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="action_steel_operation_actuals" model="ir.actions.act_window">
+    <field name="name">Operations Actuals</field>
+    <field name="res_model">steel.operation.actual</field>
+    <field name="view_mode">tree,form"/>
+  </record>
+
+  <menuitem id="menu_action_steel_ops_actuals" name="Operations Actuals" parent="menu_steel_ops" action="action_steel_operation_actuals"/>
+</odoo>
